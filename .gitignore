@@ -1,0 +1,23 @@
+# Environment variables — never commit API keys
+.env
+.env.local
+.env.*.local
+
+# If you add a build step
+node_modules/
+dist/
+.vite/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

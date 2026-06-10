@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Query Generator</title>
+  <meta name="description" content="Describe your schema and what you need — get clean, ready-to-run SQL powered by Gemini AI." />
+  <link rel="stylesheet" href="src/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v4c0 1.657 4.03 3 9 3s9-1.343 9-3V5"/>
+            <path d="M3 9v4c0 1.657 4.03 3 9 3s9-1.343 9-3V9"/>
+            <path d="M3 13v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4"/>
+          </svg>
+          <span class="brand-name">SQL Generator</span>
+        </div>
+        <span class="powered-by">Powered by Gemini</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="workspace">
+
+        <!-- Left panel -->
+        <section class="panel panel-input">
+          <div class="section">
+            <label class="section-label">Dialect</label>
+            <div class="dialect-group">
+              <button class="dialect-btn active" onclick="setDialect(this,'PostgreSQL')">PostgreSQL</button>
+              <button class="dialect-btn" onclick="setDialect(this,'MySQL')">MySQL</button>
+              <button class="dialect-btn" onclick="setDialect(this,'SQLite')">SQLite</button>
+              <button class="dialect-btn" onclick="setDialect(this,'BigQuery')">BigQuery</button>
+              <button class="dialect-btn" onclick="setDialect(this,'Snowflake')">Snowflake</button>
+              <button class="dialect-btn" onclick="setDialect(this,'T-SQL')">T-SQL</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <label class="section-label" for="schema">Schema <span class="optional">(optional)</span></label>
+            <textarea id="schema" class="textarea mono" rows="8"
+              placeholder="CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  email TEXT,
+  created_at TIMESTAMP
+);"></textarea>
+          </div>
+
+          <div class="section">
+            <label class="section-label">Examples</label>
+            <div class="examples">
+              <button class="example-chip" onclick="fillExample(0)">Top customers by spend</button>
+              <button class="example-chip" onclick="fillExample(1)">Monthly revenue trend</button>
+              <button class="example-chip" onclick="fillExample(2)">Users without orders</button>
+              <button class="example-chip" onclick="fillExample(3)">Duplicate email check</button>
+              <button class="example-chip" onclick="fillExample(4)">Rolling 7-day average</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <label class="section-label" for="prompt">What do you need?</label>
+            <textarea id="prompt" class="textarea" rows="4"
+              placeholder="e.g. Show me the top 10 customers by total spend in the last 30 days"></textarea>
+            <p class="hint">Press <kbd>⌘ Enter</kbd> to generate</p>
+          </div>
+
+          <button class="generate-btn" id="generate-btn" onclick="handleGenerate()">
+            <div class="btn-spinner" id="spinner" style="display:none"></div>
+            <span id="runIcon">⚡</span>
+            <span id="runLabel">Generate SQL</span>
+          </button>
+        </section>
+
+        <!-- Right panel -->
+        <section class="panel panel-output">
+          <div class="output-header">
+            <span class="section-label">Generated query</span>
+            <button class="copy-btn" id="copy-btn" onclick="copySQL()" style="display:none">Copy</button>
+          </div>
+
+          <div class="output-area" id="output">
+            <span class="output-placeholder">Your SQL will appear here…</span>
+          </div>
+
+          <div class="explain-section" id="explain-section" style="display:none">
+            <div class="explain-label">What this query does</div>
+            <p class="explain-text" id="explain-text"></p>
+          </div>
+
+          <div class="error-msg" id="error-msg" style="display:none"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Add your <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Gemini API key</a> in <code>src/api.js</code></p>
+    </footer>
+  </div>
+
+  <script src="src/api.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
